@@ -1,11 +1,11 @@
-import { Focus, Layers, Maximize, Minus, Plus } from 'lucide-react';
+import { Focus, Layers, Maximize, Minus, Plus, Waypoints } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Size } from '../shared/document';
 import { fitInside } from '../shared/rasterCanvas';
 
 export function Viewport({ size, title, mode, setMode, pending, error, editing, children }: {
-  size?: Size; title: string; mode: 'composite' | 'inspection' | 'sources';
-  setMode: (mode: 'composite' | 'inspection' | 'sources') => void;
+  size?: Size; title: string; mode: 'counting' | 'composite' | 'inspection' | 'sources';
+  setMode: (mode: 'counting' | 'composite' | 'inspection' | 'sources') => void;
   pending: boolean; error?: string; editing: boolean; children: ReactNode;
 }) {
   const surface = useRef<HTMLDivElement>(null);
@@ -23,6 +23,7 @@ export function Viewport({ size, title, mode, setMode, pending, error, editing, 
   return <section className="viewport" aria-label="工作画布">
     <div className="viewer-toolbar">
       <div className="viewer-modes segmented" aria-label="画布模式">
+        <button type="button" aria-pressed={mode === 'counting'} onClick={() => setMode('counting')}><Waypoints size={15} /> 计数台</button>
         <button type="button" aria-pressed={mode === 'composite'} onClick={() => setMode('composite')}><Layers size={15} /> 合成预览</button>
         <button type="button" aria-pressed={mode === 'inspection'} onClick={() => setMode('inspection')}><Focus size={15} /> 焦平面</button>
         <button type="button" aria-pressed={mode === 'sources'} onClick={() => setMode('sources')}>像素来源</button>

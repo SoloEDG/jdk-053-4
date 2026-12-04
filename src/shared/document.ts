@@ -7,6 +7,9 @@ export type Frame = Raster & {
   id: string;
   name: string;
   thumbnail: string;
+  /** Focal-layer coordinate; defaults to the frame order index. Gaps (missing
+   *  shots) are represented by non-consecutive values such as [0,1,3,4]. */
+  layer?: number;
 };
 
 export type Region = {

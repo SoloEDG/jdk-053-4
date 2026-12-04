@@ -1,5 +1,5 @@
 import { FolderOpen, Images } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { StackCommand } from '../../../shared/commands';
 import type { Frame, StackDocument } from '../../../shared/document';
 import { demoStack, importStack } from '../model/loadStack';
@@ -26,11 +26,6 @@ export function SequencePanel({ stack, dispatch }: { stack: StackDocument; dispa
     }
   }
 
-  useEffect(() => {
-    void load(demoStack);
-    return () => { request.current++; };
-  }, []);
-
   return <section className="sequence" aria-labelledby="sequence-title">
     <div className="panel-heading"><Images size={16} /><h2 id="sequence-title">图像序列</h2><span className="count">{stack.frames.length}</span></div>
     <div className="sequence-actions">
@@ -48,7 +43,7 @@ export function SequencePanel({ stack, dispatch }: { stack: StackDocument; dispa
           if (files.length) void load(() => importStack(files));
         }}
       />
-      <button type="button" onClick={() => void load(demoStack)} className="text-button">示例</button>
+      <button type="button" onClick={() => void load(demoStack)} className="text-button">钙长石示例</button>
     </div>
     {busy && <p role="status" className="panel-message">正在读取照片…</p>}
     {error && <p role="alert" className="panel-message error">{error}</p>}
